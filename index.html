@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counters</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app section">
+    <button id="reset" class="button is-danger is-fullwidth" type="button">Reset</button>
+    <div class="counter-grid">
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+      <button class="button is-dark is-fullwidth is-large" data-counter>0</button>
+    </div>
+  </main>
+  <script>
+    const counters = document.querySelectorAll('[data-counter]');
+
+    counters.forEach((counter) => {
+      counter.addEventListener('click', () => {
+        counter.textContent = Number(counter.textContent) + 1;
+      });
+    });
+
+    document.querySelector('#reset').addEventListener('click', () => {
+      if (confirm('Zresetować wszystkie?')) {
+        counters.forEach((counter) => counter.textContent = '0');
+      }
+    });
+  </script>
+</body>
+</html>
